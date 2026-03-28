@@ -1,0 +1,492 @@
+/* ─────────────────────────────────────────────
+   Sassy n Classyyy — Navbar · Full Responsive
+   Breakpoints:
+     xs:  ≤ 360px   extra-small phones
+     sm:  ≤ 480px   small phones
+     md:  ≤ 768px   large phones / phablets
+     lg:  ≤ 900px   tablets portrait
+     xl:  ≤ 1200px  tablets landscape / small laptops
+───────────────────────────────────────────── */
+
+/* ── Google Fonts ── */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@300;400;500&display=swap");
+
+/* ══ Design Tokens ══════════════════════════ */
+:root {
+  --nb-bg:          #F9F5EF;
+  --nb-border:      #E3D5C0;
+  --nb-mocha:       #2C2010;
+  --nb-mocha-mid:   #4A3820;
+  --nb-gold:        #C4A872;
+  --nb-gold-dark:   #9C7D52;
+  --nb-muted:       #7A6A50;
+  --nb-cream-mid:   #EDE4D6;
+
+  --nb-height:      68px;
+  --nb-px:          72px;
+  --nb-ease:        cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-display:   "Cormorant Garamond", Georgia, serif;
+  --font-body:      "Jost", sans-serif;
+}
+
+/* ══ Reset helpers ══════════════════════════ */
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ══ SHELL ══════════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: var(--nb-bg);
+  border-bottom: 0.5px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.navbar--scrolled {
+  border-bottom-color: var(--nb-border);
+  background: rgba(249, 245, 239, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── Inner layout ── */
+.navbar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--nb-px);
+  height: var(--nb-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ══ LOGO ════════════════════════════════════ */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;          /* prevent overflow */
+}
+
+.navbar__logo:hover .navbar__logo-dot {
+  transform: scale(1.4);
+}
+
+.navbar__logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nb-gold);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--nb-ease);
+}
+
+.navbar__logo-text {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 700;
+  color: var(--nb-mocha);
+  letter-spacing: 0.3px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar__logo-amp {
+  font-style: italic;
+  color: var(--nb-gold-dark);
+}
+
+/* ══ DESKTOP NAV LINKS ═══════════════════════ */
+.navbar__links {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--nb-muted);
+  padding-bottom: 4px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--nb-mocha);
+}
+
+/* Animated underline */
+.navbar__link-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--nb-gold);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--nb-ease);
+}
+
+.navbar__link:hover .navbar__link-underline {
+  transform: scaleX(1);
+}
+
+.navbar__link--active {
+  color: var(--nb-mocha);
+}
+
+.navbar__link--active .navbar__link-underline {
+  transform: scaleX(1);
+  background: var(--nb-gold);
+}
+
+/* ══ ACTIONS ═════════════════════════════════ */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Icon buttons */
+.navbar__icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--nb-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.navbar__icon-btn:hover {
+  background: var(--nb-cream-mid);
+  color: var(--nb-mocha);
+}
+
+/* CTA button (desktop) */
+.navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  background: var(--nb-mocha);
+  color: var(--nb-bg);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.navbar__cta:hover {
+  background: var(--nb-mocha-mid);
+  transform: translateY(-1px);
+}
+
+/* ══ HAMBURGER ═══════════════════════════════ */
+.navbar__burger {
+  display: none;           /* hidden on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.navbar__burger span {
+  display: block;
+  height: 1.5px;
+  background: var(--nb-mocha);
+  border-radius: 1px;
+  transition:
+    transform 0.3s var(--nb-ease),
+    opacity   0.2s ease;
+  transform-origin: center;
+}
+
+/* Open → X */
+.navbar__burger--open span:nth-child(1) {
+  transform: translateY(6.25px) rotate(45deg);
+}
+.navbar__burger--open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar__burger--open span:nth-child(3) {
+  transform: translateY(-6.25px) rotate(-45deg);
+}
+
+/* ══ MOBILE DRAWER ════════════════════════════ */
+.navbar__drawer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s var(--nb-ease);
+  background: var(--nb-bg);
+  border-top: 0.5px solid transparent;
+}
+
+.navbar__drawer--open {
+  max-height: 480px;
+  border-top-color: var(--nb-border);
+}
+
+.navbar__drawer-links {
+  list-style: none;
+  padding: 12px var(--nb-px) 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar__drawer-link {
+  display: block;
+  padding: 11px 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--nb-muted);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--nb-border);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.navbar__drawer-link:hover {
+  color: var(--nb-mocha);
+  padding-left: 6px;
+}
+
+.navbar__drawer-link--active {
+  color: var(--nb-mocha);
+  font-weight: 500;
+}
+
+.navbar__drawer-cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 28px;
+  background: var(--nb-mocha);
+  color: var(--nb-bg);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background 0.25s ease;
+}
+
+.navbar__drawer-cta:hover {
+  background: var(--nb-mocha-mid);
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+══════════════════════════════════════════════ */
+
+/* ── XL: Small laptops / tablets landscape (≤ 1200px) ── */
+@media (max-width: 1200px) {
+  :root {
+    --nb-px: 48px;
+  }
+
+  .navbar__links {
+    gap: clamp(16px, 2vw, 28px);
+  }
+
+  .navbar__cta {
+    padding: 9px 18px;
+    font-size: 10px;
+  }
+}
+
+/* ── LG: Tablets portrait (≤ 900px) ── */
+@media (max-width: 900px) {
+  :root {
+    --nb-px: 32px;
+    --nb-height: 64px;
+  }
+
+  /* Hide desktop links & CTA */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__actions .navbar__cta {
+    display: none;
+  }
+
+  /* Show burger */
+  .navbar__burger {
+    display: flex;
+  }
+
+  /* Drawer uses full side padding */
+  .navbar__drawer-links {
+    padding: 10px var(--nb-px) 20px;
+  }
+}
+
+/* ── MD: Large phones / phablets (≤ 768px) ── */
+@media (max-width: 768px) {
+  :root {
+    --nb-px: 24px;
+    --nb-height: 62px;
+  }
+
+  .navbar__inner {
+    gap: 12px;
+  }
+
+  /* Keep 2 icon buttons, hide extras if any */
+  .navbar__icon-btn:nth-child(n+3) {
+    display: none;
+  }
+
+  .navbar__drawer-links {
+    padding: 8px var(--nb-px) 18px;
+  }
+
+  .navbar__drawer-link {
+    padding: 12px 0;
+    font-size: 11px;
+  }
+}
+
+/* ── SM: Small phones (≤ 480px) ── */
+@media (max-width: 480px) {
+  :root {
+    --nb-px: 20px;
+    --nb-height: 58px;
+  }
+
+  .navbar__logo-text {
+    font-size: clamp(16px, 5vw, 20px);
+  }
+
+  .navbar__icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Only keep one icon button on very small phones */
+  .navbar__icon-btn:nth-child(n+2) {
+    display: none;
+  }
+
+  .navbar__burger {
+    width: 20px;
+    height: 13px;
+  }
+
+  .navbar__drawer-link {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 11px 0;
+  }
+
+  .navbar__drawer-cta {
+    padding: 11px 22px;
+    font-size: 10px;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ── XS: Extra-small phones (≤ 360px) ── */
+@media (max-width: 360px) {
+  :root {
+    --nb-px: 16px;
+    --nb-height: 54px;
+  }
+
+  .navbar__logo-text {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .navbar__logo-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .navbar__icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .navbar__burger {
+    width: 18px;
+    height: 12px;
+  }
+
+  .navbar__drawer-link {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    padding: 10px 0;
+  }
+
+  .navbar__drawer-cta {
+    padding: 10px 16px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+}
+
+/* ══ Reduced motion ════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar__link,
+  .navbar__link-underline,
+  .navbar__burger span,
+  .navbar__drawer,
+  .navbar__cta,
+  .navbar__icon-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
