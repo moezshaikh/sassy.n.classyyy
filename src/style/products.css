@@ -25,15 +25,13 @@
 }
 
 /* ── Section ── */
-.fc-section {
-  background: var(--fc-bg);
-  padding: 64px 24px 80px;
-  min-height: 100vh;
-}
+
 
 .fc-container {
-  max-width: 1100px;
-  margin: 0 auto;
+   padding: 100px 40px;
+  background-color: #ffffff;
+  max-width: 1600px;
+
 }
 
 /* ── Header ── */
@@ -62,27 +60,26 @@
 
 /* ── Grid ── */
 .fc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+    display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 80px 50px;
 }
 
 /* ── Card ── */
 .fc-card {
-  background: var(--fc-white);
-  border-radius: var(--fc-radius-card);
-  border: 0.5px solid var(--fc-border);
-  overflow: hidden;
-  box-shadow: var(--fc-shadow-card);
-  transition:
-    transform var(--fc-transition),
-    box-shadow var(--fc-transition),
-    border-color var(--fc-transition);
   opacity: 0;
-  animation: fc-fadeUp 0.6s var(--fc-transition) forwards;
-  cursor: pointer;
+  padding:20px 20px;
+  
+background: #f0ece8;
+    border-radius: 30px;
+  transform: translateY(30px);
+  animation: floatIn 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--stagger) * 0.1s);
 }
 
+@keyframes floatIn {
+  to { opacity: 1; transform: translateY(0); }
+}
 .fc-card--stagger-1 { animation-delay: 0.05s; }
 .fc-card--stagger-2 { animation-delay: 0.15s; }
 .fc-card--stagger-3 { animation-delay: 0.25s; }
@@ -93,23 +90,13 @@
   border-color: var(--fc-border-hover);
 }
 
-@keyframes fc-fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* ── Image wrap ── */
 .fc-img-wrap {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5/5;
   overflow: hidden;
-  background: #f8f3ec;
+  background: var(--cream);
 }
 
 .fc-img {
@@ -118,11 +105,13 @@
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform var(--fc-transition);
+  transition: transform 1.5s var(--ease);
+  border-radius:2px;
 }
 
 .fc-card--hovered .fc-img {
-  transform: scale(1.04);
+  transform: scale(1.1);
+  
 }
 
 .fc-img-overlay {
@@ -168,38 +157,44 @@
 
 /* ── Badge ── */
 .fc-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
+position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: var(--fc-radius-badge);
-  z-index: 2;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--black);
+   border-radius:28px;
 }
 
-.fc-badge--gold {
-  background: var(--fc-gold);
-  color: #fff8ee;
-}
+.badge.new { color: var(--gold); }
 
-.fc-badge--green {
-  background: var(--fc-green);
-  color: #e8f5e8;
-}
 
 /* ── Info panel ── */
 .fc-info {
-  padding: 16px 18px 18px;
+  padding: 24px 0 10px;
+}
+
+.category {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #343333;
+  margin-bottom: 8px;
 }
 
 .fc-divline {
-  height: 0.5px;
-  background: var(--fc-border);
-  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid #d9d6d6;
+  padding-top: 20px;
+  margin-top:12px;
 }
 
 .fc-name-row {
@@ -207,12 +202,11 @@
 }
 
 .fc-name {
-  font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 550;
-  color: var(--fc-text-dark);
-  margin: 0;
-  line-height: 1.2;
+   font-family: var(--font-inter);
+  font-size: 30px;
+  color: var(--black);
+  margin-bottom: -10px;
+  font-weight: 600;
 }
 
 /* ── Price + CTA row ── */
@@ -224,52 +218,52 @@
 }
 
 .fc-price-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+ display: flex;
+  flex-direction: column;
 }
 
 .fc-price {
-  font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 550;
-  color: var(--fc-text-dark);
+font-family: var(--font-inter);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--f-black);
+  letter-spacing: -0.2px; /* Tightens Inter for a bold look */
 }
 
 .fc-price-original {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--fc-text-light);
-  text-decoration: line-through;
+ font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing:1.0px;
+  color: #5e5d5d;
 }
 
 /* ── WhatsApp button ── */
 .fc-wa-btn {
-  display: flex;
+   display: flex;
   align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid var(--fc-green);
-  color: var(--fc-green);
-  font-family: var(--font-body);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  padding: 7px 13px;
-  border-radius: 30px;
-  cursor: pointer;
-  transition:
-    background var(--fc-transition),
-    color var(--fc-transition),
-    transform 0.15s ease;
-  white-space: nowrap;
-  flex-shrink: 0;
+  gap: 8px;
+  text-decoration: none;
+  color: #000;
+  
+
+  border: 1px solid #000;
+  padding: 10px 38px;
+
+  /* FONT UPGRADE */
+ font-family: var(--font-inter);
+  font-size: 16px;        /* slightly better than 11px */
+  font-weight: 600;       /* cleaner than 700 */
+  letter-spacing: 1.5px;  /* less harsh, more premium */
+  border-radius:20px;
+  text-transform: uppercase;
+  transition: var(--transition);
 }
 
 .fc-wa-btn:hover {
-  background: var(--fc-green);
-  color: #ffffff;
+  background:#000;
+  color: white;
 }
 
 .fc-wa-btn:active {
@@ -277,19 +271,18 @@
 }
 
 .fc-wa-icon {
-  display: flex;
-  align-items: center;
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-.fc-wa-icon-svg {
-  width: 15px;
-  height: 15px;
+ 
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
 
+.fc-wa-icon-svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+
+}
 .fc-wa-text {
   line-height: 1;
 }
@@ -301,35 +294,341 @@
   line-height: 1.6;
 }
 
-/* ── Responsive ── */
-@media (max-width: 900px) {
-  .fc-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
 
-  .fc-title {
-    font-size: 34px;
+/* --- Laptops & Small Desktops (≤ 1200px) --- */
+@media (max-width: 1200px) {
+  .fc-grid {
+    gap: 60px 30px; /* Smoothly step down the massive 80x50 gap */
   }
 }
 
-@media (max-width: 560px) {
-  .fc-section {
-    padding: 40px 16px 56px;
+/* --- Tablets & iPads (≤ 900px) --- */
+@media (max-width: 900px) {
+  .fc-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
   }
 
+  /* Scale typography proportionally */
+  .fc-name { font-size: 24px; }
+  .fc-price { font-size: 24px; }
+  .fc-price-original { font-size: 16px; }
+  
+  .fc-wa-btn {
+    padding: 10px 24px; /* Slightly tighter button padding */
+  }
+}
+
+/* --- Standard Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+  .fc-card {
+    padding: 16px; /* Reduce internal padding to maximize image size */
+    border-radius: 24px; /* Softer, less bulky radius for mobile */
+  }
+
+  .fc-info {
+    padding: 20px 0 0; /* Adjust spacing below image */
+  }
+
+  /* App-level UX: Stack the price and button */
+  .fc-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  /* Full-width touch target for easy thumb tapping */
+  .fc-wa-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px; 
+  }
+}
+
+/* --- Small Phones (≤ 560px) --- */
+@media (max-width: 560px) {
   .fc-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 360px;
+    grid-template-columns: 1fr; /* Switch to 1 column */
+    gap: 32px;
+    max-width: 400px;
     margin: 0 auto;
   }
 
-  .fc-title {
-    font-size: 28px;
+  /* Since it's full width again, we can keep the text beautifully legible */
+  .fc-name { 
+    font-size: 26px; 
+  }
+}
+
+/* --- Very Small Phones (≤ 360px) --- */
+@media (max-width: 360px) {
+  .fc-card {
+    padding: 14px;
+    border-radius: 20px;
   }
 
-  .fc-name {
-    font-size: 16px;
+  .fc-name { 
+    font-size: 22px; 
+  }
+}
+
+
+.fc-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 80px; /* More whitespace = more luxury */
+  padding-bottom: 40px;
+  
+}
+
+.fc-pagination button {
+  /* Layout */
+  width: 50px;  /* Fixed equal width/height for perfect circles */
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Typography */
+  font-family: var(--font-inter);
+  font-size: 15px; /* Smaller is more sophisticated */
+  font-weight: 700; /* Medium weight is cleaner than 650 */
+  letter-spacing: 0.5px;
+  
+  /* Styling */
+  background:#abab;
+  color: var(--f-black);
+  border: 1.5px solid var(--f-gray-light); /* Subtle border, not harsh black */
+  border-radius: 50%; /* Perfect circles */
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* The Active State - The Spotlight */
+.fc-pagination button.active {
+  background:#c3bfbf;;
+  color: #000000;
+  border-color: var(--f-black);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1); /* Subtle "pop" for the active page */
+}
+
+/* Hover State - Elegant Gold Ghosting */
+.fc-pagination button:hover:not(.active):not(:disabled) {
+  border-color: var(--f-gold);
+  color: var(--f-gold);
+  background: #fff;
+   border: 1.5px solid #000; 
+}
+
+/* Arrows Styling (First/Last) */
+.fc-pagination button:first-child,
+.fc-pagination button:last-child {
+  font-size: 20px; /* Arrows can be slightly larger for visibility */
+  border: none; /* Make arrows look like floating icons */
+}
+
+.fc-pagination button:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
+
+/* --- Tablets & iPads (≤ 768px) --- */
+@media (max-width: 768px) {
+  .fc-pagination {
+    margin-top: 64px; /* Proportionally scale down the whitespace */
+    padding-bottom: 32px;
+    gap: 10px;
+  }
+
+  .fc-pagination button {
+    width: 44px; /* Apple's exact recommended minimum touch target */
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* --- Standard Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .fc-pagination {
+    margin-top: 48px;
+    padding-bottom: 24px;
+    gap: 6px; /* Tighter gap ensures 5-7 buttons stay on one line */
+  }
+
+  .fc-pagination button {
+    width: 38px; 
+    height: 38px;
+    font-size: 13px;
+    border-width: 1px; /* A thinner border looks much cleaner on small screens */
+  }
+
+  /* Scale down the active pop slightly so it doesn't overlap neighbors */
+  .fc-pagination button.active {
+    transform: scale(1.05); 
+  }
+}
+
+/* --- Very Small Phones (≤ 360px) --- */
+@media (max-width: 360px) {
+  .fc-pagination {
+    gap: 4px; /* Ultra-tight to prevent wrapping */
+  }
+
+  .fc-pagination button {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  /* Ensure the arrows don't look massive compared to the tiny buttons */
+  .fc-pagination button:first-child,
+  .fc-pagination button:last-child {
+    font-size: 16px; 
+  }
+}
+
+/* FILTER CONTAINER */
+/* --- Variables --- */
+:root {
+  --f-gold: #c8902a;
+  --f-black: #1a1814;
+  --f-gray-light: #f0f0f0;
+  --font-inter: 'Inter', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.fc-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Increased gap for luxury breathability */
+  margin: 40px 0 60px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--f-gray-light); /* Subtle baseline anchor */
+  padding-bottom: 15px;
+  margin-top:-50px;
+}
+
+/* FILTER BUTTON (The Tab Style) */
+.fc-filters button {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  
+  /* Typography Upgrade */
+  font-family: var(--font-inter);
+  font-size: 18px; /* Smaller is more "chic" */
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* All caps is the gold standard for luxury navigation */
+  
+  color: #999; /* Muted non-active state */
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+/* THE LUXURY INDICATOR (Underline) */
+.fc-filters button::after {
+  content: '';
+  position: absolute;
+  bottom: -16px; /* Sits exactly on the fc-filters border-bottom */
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--f-gold);
+  transition: var(--transition);
+}
+
+/* HOVER EFFECT */
+.fc-filters button:hover {
+  color: var(--f-black);
+}
+
+/* ACTIVE STATE */
+.fc-filters button.active {
+  color: var(--f-black);
+  font-weight: 600;
+}
+
+.fc-filters button.active::after {
+  width: 100%; /* Gold line expands to full width of text */
+}
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
+
+/* --- Tablets & iPads (≤ 768px) --- */
+@media (max-width: 768px) {
+  .fc-filters {
+    /* Initiate the native app horizontal scroll on all touch devices */
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    
+    /* Spacing adjustments */
+    gap: 28px;
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-top: 0; /* CRITICAL: Resets the desktop negative margin trap */
+    margin-bottom: 40px;
+    
+    /* Smooth touch scrolling */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .fc-filters::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .fc-filters button {
+    flex: 0 0 auto; /* Prevents buttons from shrinking */
+    white-space: nowrap; /* Keeps words on one line */
+    font-size: 16px; /* Scale down slightly for tablet */
+  }
+}
+
+/* --- Standard Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .fc-filters {
+    gap: 20px; /* Tighter gaps for smaller screens */
+    padding-left: 16px;
+    padding-right: 16px;
+    
+    /* Bulletproof alignment for the gold underline */
+    padding-bottom: 12px; 
+  }
+
+  .fc-filters button {
+    font-size: 14px; /* Sleeker, more premium mobile font size */
+    letter-spacing: 1.5px; /* Slightly tighter tracking */
+  }
+
+  /* Math check: aligns the gold line precisely with the new 12px padding */
+  .fc-filters button::after {
+    bottom: -13px; 
+  }
+}
+
+/* --- Very Small Phones (≤ 360px) --- */
+@media (max-width: 360px) {
+  .fc-filters {
+    gap: 16px;
+    padding-left: 12px;
+  }
+
+  .fc-filters button {
+    font-size: 13px; 
   }
 }

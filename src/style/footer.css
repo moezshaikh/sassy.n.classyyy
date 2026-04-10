@@ -1,234 +1,198 @@
-/* ── Google Fonts ── */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
-/* ── Variables ── */
 :root {
-  --f-bg:           #f5f0e6;
-  --f-border-top:   #c8902a;
-  --f-gold:         #c8902a;
-  --f-text-dark:    #1e1810;
-  --f-text-mid:     #6a5e4e;
-  --f-text-light:   #9a8c78;
-  --f-text-muted:   #b0a090;
-  --f-green:        #2a7a40;
-  --f-green-hover:  #1f5e30;
-  --f-sep:          #ddd4c0;
-  --f-ease:         cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display:   'Cormorant Garamond', Georgia, serif;
-  --font-ui:        'DM Sans', sans-serif;
+  --clr-bg: #f5f0e6;
+  --clr-gold: #c8902a;
+  --clr-text-main: #1e1810;
+  --clr-text-muted: #8a7d6a;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-ui: 'DM Sans', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-/* ── Footer shell ── */
 .footer {
-  background: var(--f-bg);
-  border-top: 3px solid var(--f-border-top);
-  padding: 56px 24px 0;
+  background: var(--clr-bg);
+  padding: 50px 24px 0;
+  border-top: 1px solid rgba(200, 144, 42, 0.2); /* Thinner, lighter line */
 }
 
-/* ── Main container — everything centered ── */
 .footer-container {
-  max-width: 700px;
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0;
 }
 
-/* ── Brand block ── */
-.footer-brand {
-  margin-bottom: 28px;
-}
-
+/* --- Brand Identity --- */
 .footer-logo {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: clamp(49px, 10vw, 68px);
   font-weight: 500;
-  color: var(--f-text-dark);
+  color: var(--clr-text-main);
   letter-spacing: 2px;
-  margin: 0 0 6px;
-  line-height: 1.1;
+  margin-bottom: 8px;
 }
 
 .footer-tagline {
   font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 300;
-  letter-spacing: 2.5px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 3.4px; /* Wide tracking for luxury feel */
   text-transform: uppercase;
-  color: var(--f-text-light);
-  margin: 0 0 20px;
+  color: var(--clr-text-muted);
+  margin-bottom: 24px;
 }
 
-.footer-divider {
-  width: 48px;
+.footer-tagline .dot {
+  color: var(--clr-gold);
+  margin: 0 5px;
+}
+
+.footer-gold-line {
+  width: 40px;
   height: 1.5px;
-  background: var(--f-gold);
-  margin: 0 auto;
+  background: var(--clr-gold);
+  margin: 0 auto 50px;
 }
 
-/* ── Nav links ── */
-.footer-links {
+/* --- Navigation --- */
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 36px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
 }
 
-.footer-links a {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: 1.7px;
+.footer-nav-list a {
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 500;
   text-transform: uppercase;
-  color: #000;
+  letter-spacing: 2px;
+  color: var(--clr-text-main);
   text-decoration: none;
   position: relative;
-  transition: color 0.25s ease;
+  transition: var(--transition);
 }
 
-.footer-links a::after {
+.footer-nav-list a::after {
   content: '';
   position: absolute;
-  bottom: -2px;
+  bottom: -4px;
   left: 0;
   width: 0;
   height: 1px;
-  background: var(--f-gold);
-  transition: width 0.25s var(--f-ease);
+  background: var(--clr-gold);
+  transition: var(--transition);
 }
 
-.footer-links a:hover {
-  color: var(--f-text-dark);
-}
-
-.footer-links a:hover::after {
+.footer-nav-list a:hover::after {
   width: 100%;
 }
 
-/* ── Contact details ── */
-.footer-contact {
+/* --- Contact Section --- */
+.footer-contact-details {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
+  gap: 15px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight:400px;
+  font-style:normal;
+  color: var(--clr-text-main);
+  margin-bottom: 40px;
 }
 
-.footer-contact span {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-style: italic;
-  color: #000000;
-  position: relative;
+.sep-bullet {
+  width: 4px;
+  height: 4px;
+  background: var(--clr-gold);
+  border-radius: 50%;
+  opacity: 0.6;
 }
 
-.footer-contact span:not(:last-child)::after {
-  content: '·';
-  position: absolute;
-  right: -12px;
-  color: var(--f-gold);
-}
-
-/* ── WhatsApp button ── */
-.footer-wa-btn {
+/* --- The 10/10 Button --- */
+.footer-wa-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid var(--f-green);
-  color: var(--f-green);
-  background: transparent;
-  font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 10px 24px;
-  border-radius: 28px;
+  gap: 12px;
+  padding: 14px 36px;
+  border: 1px solid var(--clr-gold);
+  border-radius: 4px; /* Bespoke feel instead of pill shape */
+  color:#f5f0e6;
   text-decoration: none;
-  margin-bottom: 40px;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.15s ease;
+  font-family: var(--font-ui);
+   background:#000000;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  margin-bottom: 60px;
 }
 
-.footer-wa-btn:hover {
-  background: var(--f-green);
-  color: #ffffff;
-}
-
-.footer-wa-btn:active {
-  transform: scale(0.97);
+.footer-wa-link:hover {
+  background: var(--clr-gold);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(200, 144, 42, 0.15);
 }
 
 .footer-wa-svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
-  flex-shrink: 0;
 }
 
-/* ── Bottom bar ── */
-.footer-bottom-wrap {
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.footer-sep {
+/* --- Footer Legal Bar --- */
+.footer-legal-wrap {
+  border-top: 1.8px solid rgba(0,0,0,0.06);
+  padding: 20px 24px;
   width: 100%;
-  height: 0.5px;
-  background: var(--f-sep);
 }
 
-.footer-bottom {
+.footer-legal-content {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 0 20px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.footer-bottom p {
   font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 11px;
   letter-spacing: 1px;
-  color: rgba(49, 51, 49, 0.733);
-  margin: 0;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
 }
 
-/* ── Responsive ── */
-@media (max-width: 600px) {
-  .footer {
-    padding: 44px 20px 0;
-  }
+.sparkle {
+  color: var(--clr-gold);
+}
 
-  .footer-logo {
-    font-size: 22px;
-  }
-
-  .footer-links {
+/* --- Responsive Polish --- */
+@media (max-width: 768px) {
+  .footer { padding-top: 60px; }
+  
+  .footer-nav-list {
+    flex-direction: column;
     gap: 20px;
+    margin-bottom: 30px;
   }
-
-  .footer-contact {
+  
+  .footer-contact-details {
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
-
-  .footer-contact span::after {
-    display: none;
-  }
-
-  .footer-bottom {
+  
+  .sep-bullet { display: none; }
+  
+  .footer-legal-content {
     flex-direction: column;
+    gap: 12px;
     text-align: center;
-    gap: 4px;
   }
 }

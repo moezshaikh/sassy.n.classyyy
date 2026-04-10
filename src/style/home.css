@@ -68,6 +68,10 @@ img {
 a {
   text-decoration: none;
 }
+section {
+  position: relative;
+  z-index: 1;
+}
 
 /* ════════════════════════════════════════════════════
    1. HERO SECTION
@@ -75,8 +79,8 @@ a {
 .hero-section {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr var(--rule-width) 42%;
-  min-height: 92vh;
+  grid-template-columns: 1fr var(--rule-width) 49%;
+  min-height: 80vh;
   background-color: var(--cream);
   overflow: hidden;
   font-family: var(--font-body);
@@ -127,8 +131,8 @@ a {
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 20px;
+  font-weight: 550;
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: var(--gold);
@@ -172,8 +176,8 @@ a {
 
 .hero-headline__line--1,
 .hero-headline__line--3 {
-  font-size: clamp(36px, 5vw, 77px);
-  font-weight: 400;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 500;
 }
 
 .hero-headline__line--2,
@@ -193,7 +197,7 @@ a {
   font-size: clamp(15px, 1.6vw, 20px);
   font-weight: 400;
   line-height: 1.8;
-  color: var(--text-sub);
+  color:#000;
   letter-spacing: 0.3px;
   margin-bottom: 28px;
 }
@@ -258,12 +262,12 @@ a {
 }
 
 .hero-rule::before {
-  content: "◆";
+  content: "◆" ;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 8px;
+  font-size: 18px;
   color: var(--gold);
   background: var(--cream);
   padding: 4px 0;
@@ -288,12 +292,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to left,
-    rgba(245, 240, 235, 0.0) 60%,
-    rgba(245, 240, 235, 0.6) 85%,
-    rgba(245, 240, 235, 1) 100%
-  );
+
   pointer-events: none;
 }
 
@@ -302,16 +301,6 @@ a {
   height: 100%;
   object-fit: cover;
   filter: brightness(0.95) contrast(1.05) saturate(0.9);
-}
-
-.hero-brand {
-  position: absolute;
-  bottom: -20px;
-  right: 0;
-  font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 1.1;
-  color: #000;
 }
 
 /* ── Hero Responsive ── */
@@ -482,325 +471,444 @@ a {
   }
 }
 
+/* TrustStrip.css */
+/* --- BASE & LAPTOP (1024px and up) --- */
+.trust-strip {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #ff8c00;
+  padding: 28px 0;
+}
+
+.trust-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px; /* Prevents touching screen edges */
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.trust-value {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.trust-label {
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem; /* Slightly smaller for better fit */
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 28px;
+  background: #8b8b8b;
+  opacity: 0.5;
+}
+
+.trust-item:hover .trust-value {
+  color: #c9a24a;
+  transition: 0.3s ease;
+}
+
+/* --- TABLET (769px to 1024px) --- */
+@media (max-width: 1024px) {
+  .trust-value {
+    font-size: 1.5rem;
+  }
+  .trust-label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* --- MOBILE & SMALL DEVICES (481px to 768px) --- */
+@media (max-width: 768px) {
+  .trust-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 0; /* Vertical gap between rows */
+  }
+
+  .trust-divider {
+    display: none; /* Hide dividers when stacking */
+  }
+
+  .trust-item {
+    flex: 0 0 50%; /* Shows 2 items per row */
+  }
+
+  .trust-value {
+    font-size: 1.4rem;
+  }
+}
+
+/* --- EXTRA SMALL DEVICES (Up to 480px) --- */
+@media (max-width: 480px) {
+  .trust-strip {
+    padding: 22px 20px;
+  }
+
+  .trust-item {
+    flex: 0 0 100%; /* Stacks 1 item per row for readability */
+  }
+
+  .trust-value {
+    font-size: 1.3rem;
+  }
+
+  .trust-label {
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+}
 /* ════════════════════════════════════════════════════
    4. PRODUCTS SECTION
 ════════════════════════════════════════════════════ */
 .products {
   background: var(--p-bg);
   padding: 64px 24px 80px;
+  
+}
+/* --- Root Variables --- */
+:root {
+  --gold: #c8902a;
+  --black: #1a1814;
+  --cream: #fbf9f7;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* ── Header ── */
-.products-header {
+.collection-section {
+  padding: 100px 40px;
+  background-color: #ffffff;
+  max-width: 1600px;
+    border-top: 1px solid #f18400;
+  border-bottom: 1px solid #ff8c00;
+
+}
+
+/* --- Header Styling --- */
+.collection-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 80px;
 }
 
-.products-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 55px);
+.sub-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(45px, 5.5vw, 69px);
+  color: var(--black);
   font-weight: 500;
-  color: var(--p-text-dark);
-  margin: 0 0 14px;
-  letter-spacing: 0.5px;
-  line-height: 1.1;
 }
 
-.products-title-bar {
-  width: 48px;
-  height: 1.5px;
-  background: #c8902a;
-  margin: 0 auto;
+.main-title span {
+  font-style: italic;
+  color: #888;
 }
 
-/* ── Grid ── */
-.product-grid {
+.accent-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto 0;
+}
+
+/* --- Grid & Stagger Animation --- */
+.collection-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 1100px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 80px 50px;
+  
 }
 
-/* ── Card ── */
 .product-card {
-  background: var(--p-white);
-  border-radius: var(--p-radius-card);
-  border: 0.5px solid var(--p-border);
-  overflow: hidden;
-  box-shadow: var(--p-shadow);
-  cursor: pointer;
   opacity: 0;
-  animation: fadeUp 0.6s var(--p-ease) forwards;
-  transition:
-    transform 0.35s var(--p-ease),
-    box-shadow 0.35s var(--p-ease),
-    border-color 0.35s var(--p-ease);
+  padding:20px 20px;
+  
+background: #f0ece8;
+    border-radius: 30px;
+  transform: translateY(30px);
+  animation: floatIn 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--stagger) * 0.1s);
 }
 
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--p-shadow-hover);
-  border-color: var(--p-border-hover);
+@keyframes floatIn {
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.product-card--stagger-1 { animation-delay: 0.05s; }
-.product-card--stagger-2 { animation-delay: 0.15s; }
-.product-card--stagger-3 { animation-delay: 0.25s; }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Image wrap ── */
-.card-image-wrap {
+/* --- Card Visuals --- */
+.image-container {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5/5;
   overflow: hidden;
-  background: #f8f3ec;
+
+  background: var(--cream);
 }
 
-.card-img {
+.image-container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  display: block;
-  transition: transform 0.35s var(--p-ease);
+  transition: transform 1.5s var(--ease);
+  border-radius:20px;
 }
 
-.product-card:hover .card-img {
-  transform: scale(1.04);
+.product-card:hover .image-container img {
+  transform: scale(1.1);
 }
 
-/* ── Badge ── */
-.card-ribbon {
+/* Luxury Badge */
+.badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  border-radius: 20px;
-  padding: 4px 10px;
-}
-
-.card-ribbon span {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.ribbon-gold { background: #c8902a; }
-.ribbon-gold span { color: #fff8ee; }
-.ribbon-dark { background: var(--p-green); }
-.ribbon-dark span { color: #e8f5ee; }
-
-/* ── Card body ── */
-.card-body {
-  padding: 28px 24px 24px;
-}
-
-.card-category {
-  display: block;
-  font-family: var(--font-ui);
-  font-size: clamp(13px, 1.5vw, 18px);
-  font-weight: 400;
+  top: 15px;
+  left: 15px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--text-light);
-  margin-bottom: 6px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--black);
+   border-radius:28px;
 }
 
-.card-name {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 550;
-  color: var(--p-text-dark);
-  margin: 0 0 12px;
-  line-height: 1.2;
+.badge.new { color: var(--gold); }
+
+/* --- Card Content --- */
+.content-box {
+  padding: 24px 0 10px;
 }
 
-.card-divider {
-  height: 0.5px;
-  background: #ababab;
-  margin-bottom: 14px;
-}
-
-/* ── Footer row ── */
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.card-price-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.card-price {
-  font-family: var(--font-ui);
-  font-size: clamp(18px, 2vw, 25px);
-  font-weight: 550;
-  color: var(--p-text-dark);
-}
-
-.card-price-old {
-  font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-light);
-  text-decoration: line-through;
-}
-
-/* ── WhatsApp button ── */
-.card-whatsapp-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid var(--p-green);
-  color: var(--p-green);
-  font-family: var(--font-ui);
-  font-size: clamp(13px, 1.3vw, 15px);
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  padding: 7px 13px;
-  border-radius: 30px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.15s ease;
-}
-
-.card-whatsapp-btn:hover {
-  background: var(--p-green);
-  color: #ffffff;
-}
-
-.card-whatsapp-btn:active {
-  transform: scale(0.96);
-}
-
-.wa-icon-svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
-  flex-shrink: 0;
-}
-
-/* ── View all ── */
-.products-view-all {
-  text-align: center;
-  margin-top: 58px;
-  font-family: var(--font-ui);
-  font-size: clamp(16px, 2vw, 25px);
-  font-weight: 400;
-  letter-spacing: 1px;
+.category {
+  font-family: var(--font-sans);
+  font-size: 12px;
   text-transform: uppercase;
-  color: var(--text-mid);
-  cursor: pointer;
-  transition: color 0.2s ease;
+  letter-spacing: 1.5px;
+  color: #343333;
+  margin-bottom: 8px;
 }
 
-.products-view-all:hover {
-  color: #85962f;
+.name {
+   font-family: var(--font-inter);
+  font-size: 30px;
+  color: var(--black);
+  margin-bottom: -10px;
+  font-weight: 600;
 }
 
-.products-view-all .arrow {
-  margin-left: 6px;
-  display: inline-block;
-  transition: transform 0.2s ease;
+/* --- Price & WhatsApp Action --- */
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid #d9d6d6;
+  padding-top: 20px;
+  margin-top:12px;
 }
 
-.products-view-all:hover .arrow {
-  transform: translateX(4px);
+.price-group {
+  display: flex;
+  flex-direction: column;
 }
 
+.was {
+font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing:1.0px;
+  color: #5e5d5d;
+}
+
+.now {
+font-family: var(--font-inter);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--f-black);
+  letter-spacing: -0.2px; /* Tightens Inter for a bold look */
+}
+
+.inquiry-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #000;
+  
+
+  border: 1px solid #000;
+  padding: 10px 38px;
+
+  /* FONT UPGRADE */
+ font-family: var(--font-inter);
+  font-size: 16px;        /* slightly better than 11px */
+  font-weight: 600;       /* cleaner than 700 */
+  letter-spacing: 1.5px;  /* less harsh, more premium */
+  border-radius:20px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.inquiry-btn:hover {
+  background:#000;
+  color: white;
+}
+
+.wa-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* --- Footer --- */
+.collection-footer {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.view-all-btn {
+font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--black);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+  transition: opacity 0.3s;
+}
+
+.view-all-btn:hover { opacity: 0.7; }
 /* ── Products Responsive ── */
 
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
+
+/* --- Laptops & Small Desktops (≤ 1200px) --- */
 @media (max-width: 1200px) {
-  .product-grid {
-    gap: 16px;
+  .collection-grid {
+    gap: 60px 30px;
+    /* The minmax(350px, 1fr) in your main CSS will naturally drop this 
+       to 2 or 3 columns depending on exact screen width. */
   }
 }
 
+/* --- Tablets & iPads (≤ 900px) --- */
 @media (max-width: 900px) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  .collection-section {
+    padding: 80px 24px;
   }
 
-  .products {
-    padding: 48px 20px 64px;
+  .collection-header {
+    margin-bottom: 56px;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr); /* Force 2 columns */
+    gap: 40px 20px;
+  }
+
+  /* Scale down the typography gracefully */
+  .name { font-size: 24px; }
+  .now { font-size: 24px; }
+  .was { font-size: 16px; }
+  
+  .inquiry-btn {
+    padding: 10px 24px; /* Reduce horizontal padding slightly */
   }
 }
 
-@media (max-width: 600px) {
-  .products {
-    padding: 36px 16px 52px;
+/* --- Standard Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+  .product-card {
+    padding: 16px; /* Tighter padding for mobile screens */
+    border-radius: 24px; /* Slightly softer radius */
   }
 
-  .products-header {
-    margin-bottom: 32px;
+  .image-container img {
+    border-radius: 16px;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+  .content-box {
+    padding: 16px 0 10px;
   }
 
-  .card-body {
-    padding: 16px 14px 14px;
-  }
-
-  .card-footer {
+  /* Stack the price and button for better layout control */
+  .action-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 16px;
+    padding-top: 16px;
   }
 
-  .card-whatsapp-btn {
+  /* Make button full-width for easier thumb-tapping */
+  .inquiry-btn {
     width: 100%;
     justify-content: center;
+    padding: 14px; /* Taller touch target */
   }
 }
 
+/* --- Small Phones (≤ 480px) --- */
 @media (max-width: 480px) {
-  .product-grid {
+  .collection-section {
+    padding: 60px 16px; /* Maximize screen real estate */
+  }
+
+  .collection-header {
+    margin-bottom: 40px;
+  }
+
+  /* Switch to 1 column to let the luxury imagery take center stage */
+  .collection-grid {
     grid-template-columns: 1fr;
-    max-width: 360px;
+    gap: 32px;
+    max-width: 400px;
     margin: 0 auto;
   }
-}
 
-@media (max-width: 360px) {
-  .product-grid {
-    max-width: 100%;
-  }
+  .name { font-size: 28px; } /* Bump name back up since it's full width */
 
-  .card-body {
-    padding: 14px 12px 12px;
-  }
 }
 
 /* ════════════════════════════════════════════════════
    5. WHY MARQUEE SECTION
 ════════════════════════════════════════════════════ */
 .why-section {
-  background: #FDFAF6;
-  border-top: 1px solid #E2D8CC;
-  border-bottom: 1px solid #E2D8CC;
-  padding: 2rem 0;
+  background: #fcfaf8;
+  border-top: 1px solid #f18400;
+  border-bottom: 1px solid #ff8c00;
+  padding: 2rem 2rem;
   overflow: hidden;
-  margin-top: 80px;
+  margin-top: 20px;
 }
 
 .why-track {
@@ -828,17 +936,18 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  padding: 0 4px;
+  padding: 2px 4px;
   white-space: nowrap;
 }
 
 .why-word {
   font-family: var(--font-display);
-  font-size: clamp(22px, 3.5vw, 40px);
+  font-size: clamp(25px, 3.8vw, 43px);
   font-weight: 300;
   font-style: italic;
-  color: #1A1510;
-  letter-spacing: 0.01em;
+  color: #000000;
+  
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 
@@ -897,24 +1006,30 @@ a {
 ════════════════════════════════════════════════════ */
 .about-section {
   background: #FDFAF6;
-  border-top: 1px solid #E2D8CC;
-  border-bottom: 1px solid #E2D8CC;
-  padding: 6rem 2rem;
+  border-top: 1px solid #f18400;
+  border-bottom: 1px solid #ff8c00;
+  padding: 4rem 2rem;
   text-align: center;
   font-family: var(--font-body);
 }
 
 .about-inner {
-  max-width: 600px;
+  max-width: 800px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+ 
+  
+background: #f0ece8;
+    border-radius: 30px;
+  padding: 30px;           /* space inside */
+  border-radius: 20px;     /* smooth rounded edges */
 }
 
 .about-eyebrow {
-  font-family: var(--font-body);
-  font-size: clamp(16px, 2vw, 25px);
+  font-family: var(--sans);
+  font-size: clamp(18px, 2.5vw, 28px);
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -932,6 +1047,7 @@ a {
   margin-bottom: 1.75rem;
   letter-spacing: 0.01em;
 }
+
 
 .about-heading--accent {
   font-style: normal;
@@ -1049,122 +1165,175 @@ a {
    7. TESTIMONIALS SECTION
 ════════════════════════════════════════════════════ */
 .testimonials {
-  padding: 80px 20px;
-  background: #f5f0eb;
+   border-top: 1px solid #f18400;
+  border-bottom: 1px solid #ff8c00;
+background: #ffffff;
+  padding: 90px 20px;
   text-align: center;
-}
-
-.testi-label {
-  font-family: var(--font-body);
-  font-size: clamp(14px, 1.5vw, 20px);
-  letter-spacing: 2px;
-  color: #524e49;
-  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .testi-heading {
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 45px);
-  font-weight: 500;
-  margin: 10px 0 40px;
+  font-size: clamp(49px, 5.8vw, 69px);
+  margin-bottom: 50px;
+  line-height: 1.2;
 }
 
 .testi-heading span {
-  color: #c8a96a;
+  font-style: italic;
+  color: #888;
 }
-
-/* ── Testimonials grid ── */
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 1100px;
+.testi-content {
+  max-width: 900px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+   padding: 20px 20px;
+background: #e0ddd9;
+    border-radius: 30px;
 }
 
-.testi-card {
-  padding: 25px;
-  border-radius: 18px;
-  text-align: left;
-  transition: transform 0.3s ease;
+/* Actual animation */
+.fade {
+animation: fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.testi-card:hover {
-  transform: translateY(-5px);
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
-.testi-card.light { background: #fff; font-size: 18px; }
-.testi-card.gold  { background: #c7902f; color: white; font-size: 18px; }
-.testi-card.dark  { background: #000; color: white; }
-.testi-card.green { background: #fff; color: #000; }
 
 .testi-text {
-  font-family: var(--font-body);
-  font-size: clamp(14px, 1.5vw, 17px);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   line-height: 1.6;
-  margin-bottom: 20px;
+font-family: 'DM Sans', sans-serif;
+  color: #1e1e1e;
+  margin-bottom: 30px;
+  /* Ensures text stays centered even if it wraps */
+  text-align: center; 
 }
 
 .testi-user {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 16px;
+  gap: 12px;
 }
 
-.avatar {
-  width: 35px;
-  height: 35px;
+
+.user-info {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 1.39rem;
+  color: #555;
+}
+.testi-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #d8cfc2;   /* soft neutral */
   border-radius: 50%;
-  background: linear-gradient(135deg, #f2a7c3, #c8a96a);
-  flex-shrink: 0;
+  transition: all 0.8s ease;
+}
+
+.dot.active {
+  width: 18px;           /* elongates → looks premium */
+  border-radius: 10px;
+  background: #c8a96a;   /* your gold accent */
 }
 
 /* ── Testimonials Responsive ── */
 
-@media (max-width: 900px) {
-  .testi-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
+
+/* --- Desktop Padding Fix (Optional but highly recommended) --- */
+/* For screens larger than tablets, give the card more breathing room inside */
+@media (min-width: 769px) {
+  .testi-content {
+    padding: 50px 60px; /* Much more elegant for a 900px wide card */
   }
 }
 
+/* --- Tablets & iPads (≤ 768px) --- */
 @media (max-width: 768px) {
   .testimonials {
-    padding: 56px 16px;
+    padding: 64px 20px; /* Reduce main section padding slightly */
   }
 
   .testi-heading {
-    margin-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  .testi-content {
+    padding: 40px 32px; /* Scale down inner padding */
+    border-radius: 24px; /* Slightly softer radius for tablet */
+  }
+
+  /* Clamp handles the main text nicely, but let's scale the user name down */
+  .user-info {
+    font-size: 1.15rem; 
   }
 }
 
-@media (max-width: 560px) {
-  .testi-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    max-width: 420px;
-    margin: 0 auto;
+/* --- Standard Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .testimonials {
+    padding: 48px 16px;
   }
 
-  .testi-card {
-    padding: 20px 18px;
+  .testi-heading {
+    margin-bottom: 32px;
+  }
+
+  .testi-content {
+    padding: 32px 20px;
+    border-radius: 20px; /* Conserve screen real estate on small phones */
+  }
+
+  /* Override the clamp slightly to ensure it never feels bulky on narrow screens */
+  .testi-text {
+    font-size: 1.15rem; 
+    margin-bottom: 24px;
+  }
+
+  .user-info {
+    font-size: 1rem;
+  }
+
+  .testi-user {
+    gap: 8px; /* Tighter grouping on mobile */
   }
 }
 
+/* --- Very Small Phones (≤ 360px) --- */
 @media (max-width: 360px) {
   .testimonials {
     padding: 40px 12px;
   }
 
-  .testi-card {
-    padding: 16px 14px;
+  .testi-content {
+    padding: 24px 16px;
   }
 
-  .testi-user {
-    font-size: 14px;
-  }
 }
 
 /* ════════════════════════════════════════════════════
@@ -1177,11 +1346,13 @@ a {
 
 .instagram-inner {
   max-width: 1100px;
+  
   margin: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
   align-items: center;
+
 }
 
 /* ── Left text ── */
@@ -1189,14 +1360,15 @@ a {
   font-family: var(--font-display);
   font-size: clamp(38px, 5.5vw, 70px);
   font-weight: 400;
+  line-height:4.8rem;
   margin-bottom: 11px;
 }
 
 .insta-eyebrow {
   font-family: var(--font-body);
-  font-size: clamp(14px, 1.5vw, 18px);
+  font-size: clamp(19px, 1.8vw, 28px);
   letter-spacing: 2px;
-  color: #a89c8f;
+  color: #565451;
   text-transform: uppercase;
 }
 
@@ -1231,6 +1403,10 @@ a {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+
+  padding: 29px;                 /* space around images */
+ background: #f0ece8;
+    border-radius: 30px;
 }
 
 .instagram-grid img {
@@ -1239,6 +1415,8 @@ a {
   object-fit: cover;
   border-radius: 10px;
   transition: transform 0.3s ease;
+box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border: 1px solid #c8a96a;
 }
 
 .instagram-grid img:hover {
@@ -1246,212 +1424,252 @@ a {
 }
 
 /* ── Instagram Responsive ── */
+/* ════════════════════════════════════════════════════
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
+════════════════════════════════════════════════════ */
 
+/* --- Laptops & iPads Pro (≤ 1000px) --- */
 @media (max-width: 1000px) {
   .instagram-inner {
-    gap: 28px;
+    gap: 32px;
+    padding: 0 24px; /* Ensure it doesn't touch the edges */
   }
 }
 
+/* --- Tablets & iPads (≤ 768px) --- */
 @media (max-width: 768px) {
   .instagram {
-    padding: 64px 20px;
+    padding: 80px 24px;
   }
 
   .instagram-inner {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    max-width: 560px;
+    grid-template-columns: 1fr; /* Stacks text on top of the grid */
+    gap: 48px;
+    max-width: 600px;
   }
 
+  /* Center the text and button perfectly */
   .instagram-text {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
   }
 
+  .instagram-text h2 {
+    line-height: 1.15; /* CRITICAL FIX: Overrides the fixed 4.8rem */
+    margin-bottom: 16px;
+  }
+
+  /* Scale down the outer container to give images more room */
   .instagram-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .instagram-grid img {
-    height: clamp(120px, 22vw, 180px);
+    padding: 24px; 
+    border-radius: 24px;
   }
 }
 
+/* --- Standard Mobile (≤ 480px) --- */
 @media (max-width: 480px) {
   .instagram {
-    padding: 48px 16px;
+    padding: 60px 16px;
+  }
+
+  .instagram-inner {
+    gap: 40px;
+  }
+
+  .insta-eyebrow {
+    margin-bottom: 8px; /* Tighter grouping */
+  }
+
+  /* Maximize image size by reducing the grey box padding */
+  .instagram-grid {
+    padding: 16px; 
+    border-radius: 20px;
+    gap: 8px; /* Tighter space between the 4 images */
   }
 
   .instagram-grid img {
-    height: clamp(100px, 28vw, 150px);
+    /* Adjust clamp to ensure the 2x2 grid looks proportionate */
+    height: clamp(120px, 35vw, 160px); 
     border-radius: 8px;
   }
 }
 
+/* --- Very Small Phones (≤ 360px) --- */
 @media (max-width: 360px) {
   .instagram {
-    padding: 36px 12px;
+    padding: 48px 12px;
   }
 
   .instagram-grid {
-    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+  
+  .instagram-grid img {
+    height: 100px; /* Hard cap to prevent images from becoming slivers */
   }
 }
 
 /* ════════════════════════════════════════════════════
-   9. HERO GOLD CTA SECTION
-════════════════════════════════════════════════════ */
-.hero-gold {
+    9. GOLD CTA SECTION
+   ════════════════════════════════════════════════════ */
+.gold-cta {
   position: relative;
-  min-height: 80vh;
+  width: 100%;
+  height: 100vh; /* Reduces from 85vh to prevent it from dominating portrait screens */
+    min-height: 550px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background: #f5f0eb;
+  background: #000; /* Fallback */
+    border-top: 1px solid #f18400;
+  border-bottom: 1px solid #ff8c00;
 }
 
-.hero-img {
-  width: 50%;
-  height: 100%;
-  overflow: hidden;
-  flex-shrink: 0;
+.cta-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-.hero-img img {
+.cta-bg-img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
+  /* Slight blur helps the eyes focus on the sharp text */
+  filter: brightness(0.6) grayscale(20%);
+
 }
 
-/* Centre overlay content */
-.hero-content {
+/* Adds a subtle dark tint so the text is always legible */
+.cta-overlay {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2); 
+  z-index: 8;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 9; /* Above the overlay */
   text-align: center;
-  max-width: 600px;
   width: 90%;
-  z-index: 2;
-  padding: 0 16px;
+  max-width: 800px;
 }
 
-.hero-content h1 {
+.cta-title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.5vw, 60px);
+  font-size: clamp(48px, 8vw, 75px); /* Increased size */
   font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-  color: #fff;
-}
-
-.hero-content h1 span {
-  font-style: italic;
-  font-size: clamp(30px, 4.5vw, 50px);
-  margin: 0 8px;
-}
-
-.hero-content h1 strong {
+  letter-spacing: 4px; /* Increased spacing for a premium feel */
   color: #ffffff;
-  font-weight: 500;
+  margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
-.hero-btn {
+.cta-title span {
+  font-family: serif; /* Using a classic serif for 'for' creates contrast */
+  font-style: italic;
+  font-size: 0.9em;
+  font-weight: 300;
+  text-transform: lowercase;
+  margin: 0 10px;
+  color: #c8a96a; /* Bringing back your gold accent color */
+}
+
+/* A small elegant line to draw the eye downward to the button */
+.cta-divider {
+  width: 40px;
+  height: 2px;
+  background: #c8a96a;
+  margin: 20px auto;
+}
+
+.cta-btn {
   display: inline-block;
-  padding: 12px 28px;
-  background: black;
-  color: white;
+  margin-top: 10px;
+  padding: 12px 40px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
   font-family: var(--font-body);
-  font-size: clamp(12px, 1.2vw, 13px);
-  letter-spacing: 1px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-.hero-btn:hover {
-  background: white;
+.cta-btn:hover {
+  background: #fff;
   color: #000;
-  border: 1px solid #080808;
-}
-
-/* ── Hero Gold CTA Responsive ── */
-
-@media (max-width: 768px) {
-  .hero-gold {
-    min-height: 60vh;
-    flex-direction: column;
-  }
-
-  .hero-img {
-    width: 100%;
-    height: 50%;
-    position: absolute;
-    inset: 0;
-    opacity: 0.35;
-  }
-
-  .hero-img img {
-    height: 100%;
-  }
-
-  .hero-gold {
-    min-height: 55vw;
-  }
-}
-
-@media (max-width: 600px) {
-  .hero-gold {
-    min-height: 60vw;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(28px, 8vw, 42px);
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-  }
-
-  .hero-content h1 span {
-    font-size: clamp(24px, 7vw, 36px);
-    margin: 0 4px;
-  }
-
-  .hero-btn {
-    padding: 11px 22px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-gold {
-    min-height: 75vw;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero-gold {
-    min-height: 80vw;
-  }
-
-  .hero-content h1 {
-    font-size: 26px;
-  }
-
-  .hero-btn {
-    width: 100%;
-    text-align: center;
-    padding: 12px 16px;
-  }
+  transform: translateY(-3px); /* Subtle lift for interaction */
 }
 
 /* ════════════════════════════════════════════════════
-   10. REDUCED MOTION GLOBAL OVERRIDE
+   10/10 RESPONSIVE DESIGN (Replaces previous @media blocks)
 ════════════════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+
+/* --- Tablets & iPads (≤ 768px) --- */
+@media (max-width: 768px) {
+  .gold-cta {
+    height: 50vh; /* Reduces from 85vh to prevent it from dominating portrait screens */
+    min-height: 450px;
+  }
+
+  .cta-content {
+    width: 92%; /* Slightly wider text area for tablet */
+  }
+
+  .cta-title {
+    line-height: 1.15; /* Prevents awkward gaps if the title wraps to two lines */
+  }
+}
+
+/* --- Standard Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+  .gold-cta {
+    height: auto; 
+    min-height: 400px;
+    padding: 60px 16px; /* Switch to padding + min-height for safer mobile rendering */
+  }
+
+  .cta-title {
+    /* Override desktop clamp to ensure long words don't overflow small screens */
+    font-size: clamp(36px, 10vw, 42px); 
+    letter-spacing: 2px; /* Pull the spacing in slightly */
+  }
+
+  .cta-title span {
+    margin: 0 6px; /* Tighter margins around the italic word */
+  }
+
+  .cta-divider {
+    margin: 16px auto 24px; /* Adjust spacing to pull the button up */
+  }
+
+  /* Make the button a premium, easy-to-tap mobile block */
+  .cta-btn {
+    width: 100%; 
+    max-width: 320px; /* Keeps it from stretching too wide */
+    padding: 14px 24px; /* Taller touch target for thumbs */
+    font-size: 14px;
+  }
+}
+
+/* --- Very Small Phones (≤ 360px) --- */
+@media (max-width: 360px) {
+  .gold-cta {
+    min-height: 350px;
+    padding: 48px 16px;
+  }
+
+  .cta-title {
+    font-size: 32px; /* Hard cap to prevent broken layouts */
+    letter-spacing: 1.5px;
   }
 }
