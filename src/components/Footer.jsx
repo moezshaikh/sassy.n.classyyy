@@ -23,16 +23,16 @@ const Footer = () => {
         {/* Navigation */}
         <nav className="footer-nav">
           <ul className="footer-nav-list">
-            <li><a href="#products">Products</a></li>
-          
-            <li><a href="#about">About</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/about">About</a></li>
+                     <li><a href="/contact">Contact</a></li>
           </ul>
         </nav>
 
         {/* Contact Info */}
         <div className="footer-contact-details">
           <span className="sep-bullet"></span>
-          <span>hello@sassyclassyyy.com</span>
+          <span>sassynclassyyyy@gmail.com</span>
           <span className="sep-bullet"></span>
           <span>Mumbai, India</span>
             <span className="sep-bullet"></span>
@@ -40,15 +40,7 @@ const Footer = () => {
 
         {/* Action Section */}
         <div className="footer-action">
-  <a
-    className="footer-wa-link"
-    href="https://wa.me/919970622941"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <WhatsAppIcon />
-    <span>Personal Concierge</span>
-  </a>
+  
 </div>
       </div>
 

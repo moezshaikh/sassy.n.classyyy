@@ -1,247 +1,301 @@
 import React, { useState, useEffect } from "react";
 import "../style/products.css";
-import jew1 from "../assets/jew1.jpeg";
-import jew2 from "../assets/jew2.jpeg";
-import jew3 from "../assets/jew3.jpeg";
-import jew4 from "../assets/jew4.jpeg";
-import jew5 from "../assets/jew5.jpeg";
-import jew6 from "../assets/jew6.jpeg";
-import jew7 from "../assets/jew7.jpeg";
-import jew8 from "../assets/jew8.jpeg";
-import jew9 from "../assets/jew9.jpeg";
-import jew10 from "../assets/jew10.jpeg";
-import jew11 from "../assets/jew11.jpeg";
-import jew12 from "../assets/jew12.jpeg";
-import jew13 from "../assets/jew13.jpeg";
-import jew14 from "../assets/jew14.jpeg";
-import jew15 from "../assets/jew15.jpeg";
-import jew16 from "../assets/jew16.jpeg";
-import jew17 from "../assets/jew17.jpeg";
+const images = Array.from({ length: 28 }, (_, i) =>
+  new URL(`../assets/jew${i + 1}.jpeg`, import.meta.url).href
+);
+import SEO from "../components/SEO";
 
 const products = [
   {
     id: 1,
-    name: "Gold Bracelet",
+    name: "Clover Jewelry Set",
     category: "bracelet",
-    price: 499,
-  originalPrice: "price",
+    price: 249,
+    originalPrice: "PRICE",
     badge: "Bestseller",
     badgeType: "gold",
-    image: jew1,
+    image: images[0],
     bgColor: "#fdf4e8",
     accentColor: "#c8902a",
-    whatsappMsg: "Hi! I'd like to order the Gold Bracelet (₹499)",
   },
   {
     id: 2,
-    name: "Elegant Necklace",
-    category: "necklace",
-    price: 799,
-    originalPrice: "price",
+    name: "Evil Eye Charm Bracelet",
+    category: "bracelet",
+    price: 250,
+    originalPrice: "PRICE",
     badge: "New",
     badgeType: "green",
-    image: jew2,
+    image: images[1],
     bgColor: "#eef4fc",
     accentColor: "#2a6a9a",
-    whatsappMsg: "Hi! I'd like to order the Elegant Necklace (₹799)",
   },
   {
     id: 3,
-    name: "Hoop Earrings",
-    category: "earrings",
-    price: 399,
-  originalPrice: "price",
-    badge: null,
-    badgeType: null,
-    image: jew3,
+    name: "Solara Sunburst Necklace",
+    category: "necklace",
+    price: 200,
+    originalPrice: "PRICE",
+    image: images[2],
     bgColor: "#f5eef5",
     accentColor: "#7a3a8a",
-    whatsappMsg: "Hi! I'd like to order the Hoop Earrings (₹399)",
   },
   {
     id: 4,
-    name: "Classic Ring",
-    category: "ring",
-    price: 299,
-   originalPrice: "price",
+    name: "Pearl Blossom Bracelet",
+    category: "bracelet",
+    price: 249,
+    originalPrice: "PRICE",
     badge: "Sale",
     badgeType: "gold",
-    image: jew4,
+    image: images[3],
     bgColor: "#fdf0f0",
     accentColor: "#b23a3a",
-    whatsappMsg: "Hi! I'd like to order the Classic Ring (₹299)",
   },
   {
     id: 5,
-    name: "Pearl Set",
-    category: "necklace",
-    price: 999,
-    originalPrice: "price",
+    name: "Rainbow Blossom Bracelet",
+    category: "bracelet",
+    price: 249,
+    originalPrice: "PRICE",
     badge: "Premium",
     badgeType: "gold",
-    image: jew5,
+    image: images[4],
     bgColor: "#f0f7f6",
     accentColor: "#2f7f7a",
-    whatsappMsg: "Hi! I'd like to order the Pearl Set (₹999)",
   },
   {
-    id: 6,
-    name: "Silver Anklet",
-    category: "bracelet",
-    price: 349,
-    originalPrice: "price",
-    badge: "Sale",
-    badgeType: "gold",
-    image: jew6,
-    bgColor: "#f4f4f4",
-    accentColor: "#6b6b6b",
-    whatsappMsg: "Hi! I'd like to order the Silver Anklet (₹349)",
-  },
-  {
-    id: 7,
-    name: "Charm Bracelet",
-    category: "bracelet",
-    price: 549,
-    originalPrice: "price",
-    badge: "Trending",
-    badgeType: "green",
-    image: jew7,
-    bgColor: "#eefaf3",
-    accentColor: "#2f8f5b",
-    whatsappMsg: "Hi! I'd like to order the Charm Bracelet (₹549)",
-  },
-  {
-    id: 8,
-    name: "Stud Earrings",
-    category: "earrings",
-    price: 299,
-    originalPrice: "price",
-    badge: null,
-    badgeType: null,
-    image: jew8,
-    bgColor: "#f8f3ee",
-    accentColor: "#a67c52",
-    whatsappMsg: "Hi! I'd like to order the Stud Earrings (₹299)",
-  },
-  {
-    id: 9,
-    name: "Layered Necklace",
-    category: "necklace",
-    price: 699,
-   originalPrice: "price",
-    badge: "Bestseller",
-    badgeType: "gold",
-    image: jew9,
-    bgColor: "#eef2fb",
-    accentColor: "#3a5aa8",
-    whatsappMsg: "Hi! I'd like to order the Layered Necklace (₹699)",
-  },
-  {
-    id: 10,
-    name: "Traditional Bangles",
-    category: "bracelet",
-    price: 799,
-    originalPrice: "price",
-    badge: "New",
-    badgeType: "green",
-    image: jew10,
-    bgColor: "#fff4e6",
-    accentColor: "#c77d2b",
-    whatsappMsg: "Hi! I'd like to order the Traditional Bangles (₹799)",
-  },
-  {
-    id: 11,
-    name: "Minimal Ring",
-    category: "ring",
-    price: 399,
-    originalPrice: "price",
-    badge: null,
-    badgeType: null,
-    image: jew11,
-    bgColor: "#f3f3f3",
-    accentColor: "#444",
-    whatsappMsg: "Hi! I'd like to order the Minimal Ring (₹399)",
-  },
-  {
-    id: 12,
-    name: "Kundan Necklace",
-    category: "necklace",
-    price: 1199,
- originalPrice: "price",
-    badge: "Premium",
-    badgeType: "gold",
-    image: jew12,
-    bgColor: "#fff0f5",
-    accentColor: "#a83a5e",
-    whatsappMsg: "Hi! I'd like to order the Kundan Necklace (₹1199)",
-  },
-  {
-    id: 13,
-    name: "Oxidised Earrings",
-    category: "earrings",
-    price: 449,
-    originalPrice: "price",
-    badge: "Trending",
-    badgeType: "green",
-    image: jew13,
-    bgColor: "#f0f0f0",
-    accentColor: "#5a5a5a",
-    whatsappMsg: "Hi! I'd like to order the Oxidised Earrings (₹449)",
-  },
-  {
-    id: 14,
-    name: "Temple Jewellery Set",
-    category: "necklace",
-    price: 1499,
- originalPrice: "price",
-    badge: "Premium",
-    badgeType: "gold",
-    image: jew14,
-    bgColor: "#fff8e6",
-    accentColor: "#b88a2a",
-    whatsappMsg: "Hi! I'd like to order the Temple Jewellery Set (₹1499)",
-  },
-  {
-    id: 15,
-    name: "Crystal Bracelet",
-    category: "bracelet",
-    price: 599,
-    originalPrice: "price",
-    badge: null,
-    badgeType: null,
-    image: jew15,
-    bgColor: "#eef9ff",
-    accentColor: "#2a7fa8",
-    whatsappMsg: "Hi! I'd like to order the Crystal Bracelet (₹599)",
-  },
-  {
-    id: 16,
-    name: "Rose Gold Ring",
-    category: "ring",
-    price: 699,
-   originalPrice: "price",
-    badge: "Sale",
-    badgeType: "gold",
-    image: jew16,
-    bgColor: "#fff1f3",
-    accentColor: "#c94f7c",
-    whatsappMsg: "Hi! I'd like to order the Rose Gold Ring (₹699)",
-  },
-  {
-    id: 17,
-    name: "Antique Necklace",
-    category: "necklace",
-    price: 1299,
-     originalPrice: "price",
-    badge: "Premium",
-    badgeType: "gold",
-    image: jew17,
-    bgColor: "#f9f5ef",
-    accentColor: "#8b6f47",
-    whatsappMsg: "Hi! I'd like to order the Antique Necklace (₹1299)",
-  },
+  id: 6,
+  name: "Golden Puffy Heart Stud Earrings",
+  category: "earrings",
+  price: 100,
+  originalPrice: "PRICE",
+  badge: "Sale",
+  badgeType: "gold",
+  image: images[5],
+  bgColor: "#f4f4f4",
+  accentColor: "#6b6b6b",
+},
+{
+  id: 7,
+  name: "Golden Leaf Studs",
+  category: "earrings",
+  price: 100,
+  originalPrice: "PRICE",
+  badge: "Trending",
+  badgeType: "green",
+  image: images[6],
+  bgColor: "#eefaf3",
+  accentColor: "#2f8f5b",
+},
+{
+  id: 8,
+  name: "Textured Gold Studs",
+  category: "earrings",
+  price: 100,
+  originalPrice: "PRICE",
+  image: images[7],
+  bgColor: "#f8f3ee",
+  accentColor: "#a67c52",
+},
+{
+  id: 9,
+  name: "Golden Blossom Studs",
+  category: "earrings",
+  price: 100,
+  originalPrice: "PRICE",
+  badge: "Bestseller",
+  badgeType: "gold",
+  image: images[8],
+  bgColor: "#eef2fb",
+  accentColor: "#3a5aa8",
+},
+{
+  id: 10,
+  name: "Starfish Studs",
+  category: "earrings",
+  price: 100,
+  originalPrice: "PRICE",
+  badge: "New",
+  badgeType: "green",
+  image: images[9],
+  bgColor: "#fff4e6",
+  accentColor: "#c77d2b",
+},
+{
+  id: 11,
+  name: "Textured Teardrop Hoops",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  image: images[10],
+  bgColor: "#f3f3f3",
+  accentColor: "#444",
+},
+{
+  id: 12,
+  name: "Textured Heart Hoops",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  badge: "Premium",
+  badgeType: "gold",
+  image: images[11],
+  bgColor: "#fff0f5",
+  accentColor: "#a83a5e",
+},
+{
+  id: 13,
+  name: "Square Hoop Earrings",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  badge: "Trending",
+  badgeType: "green",
+  image: images[12],
+  bgColor: "#f0f0f0",
+  accentColor: "#5a5a5a",
+},
+{
+  id: 14,
+  name: "Beaded Hoop Earrings",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  badge: "Premium",
+  badgeType: "gold",
+  image: images[13],
+  bgColor: "#fff8e6",
+  accentColor: "#b88a2a",
+},
+{
+  id: 15,
+  name: "Hammered Crescent Hoops",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  image: images[14],
+  bgColor: "#eef9ff",
+  accentColor: "#2a7fa8",
+},
+{
+  id: 16,
+  name: "Silver Crescent Hoops",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  badge: "Sale",
+  badgeType: "gold",
+  image: images[15],
+  bgColor: "#fff1f3",
+  accentColor: "#c94f7c",
+},
+{
+  id: 17,
+  name: "Hammered Heart Hoops",
+  category: "earrings",
+  price: 70,
+  originalPrice: "PRICE",
+  badge: "Premium",
+  badgeType: "gold",
+  image: images[16],
+  bgColor: "#f9f5ef",
+  accentColor: "#8b6f47",
+},
+{
+  id: 18,
+  name: "Vintage Choker Set",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[17],
+  bgColor: "#fdf6ec",
+  accentColor: "#a67c52",
+},
+{
+  id: 19,
+  name: "Vintage Pearl Medallion Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[18],
+  bgColor: "#fff7f0",
+  accentColor: "#b88a2a",
+},
+{
+  id: 20,
+  name: "Golden Bow Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[19],
+},
+{
+  id: 21,
+  name: "Organic Heart Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[20],
+},
+{
+  id: 22,
+  name: "Golden Blossom Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[21],
+},
+{
+  id: 23,
+  name: "Butterfly Charm Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[22],
+},
+{
+  id: 24,
+  name: "Ribbon Bow Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[23],
+},
+{
+  id: 25,
+  name: "Puffy Heart Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[24],
+},
+{
+  id: 26,
+  name: "Enchanted Bloom Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[25],
+},
+{
+  id: 27,
+  name: "Midnight Heart Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[26],
+},
+{
+  id: 28,
+  name: "Ivory Square Necklace",
+  category: "necklace",
+  price: 125,
+  originalPrice: "PRICE",
+  image: images[27],
+},
 ];
-const WHATSAPP_NUMBER = "919970622941";
+const WHATSAPP_NUMBER = "919833830816";
 
 /* ---------------- ICON ---------------- */
 const WhatsAppIcon = () => (
@@ -260,14 +314,19 @@ const ProductCard = ({ product, index }) => {
   const [hovered, setHovered] = useState(false);
 
  const handleOrder = (product) => {
-  const message = `Hi, I want to order:
+const message = `Hi! I'd like to place an order.
 
-Product: ${product.name}
-Price: ₹${product.price}
+🛍️ Product: ${product.name}
+💰 Price: ₹${product.price}
 
-My details:
-Name:
-City:`;
+Customer Details:
+• Name:
+• Phone:
+• Address:
+• City:
+• PIN Code:
+
+Please share the payment details. Thank you!`;
 
   const encoded = encodeURIComponent(message);
 
@@ -347,6 +406,13 @@ const FeaturedCollection = () => {
 
   const itemsPerPage = 6;
 
+  const scrollToProducts = () => {
+  document.getElementById("products")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+};
+
   // FILTER + SEARCH
   const filteredProducts = products.filter((p) => {
     const matchesCategory =
@@ -371,8 +437,15 @@ const FeaturedCollection = () => {
     setCurrentPage(1);
   }, [activeFilter, searchQuery]);
 
-  return (
-    <section className="fc-section">
+return (
+  <>
+    <SEO
+      title="Shop Jewellery | Sassy & Classyyy"
+      description="Browse our collection of premium anti tarnish necklaces, rings, bracelets and earrings."
+      url="https://www.sassyandclassy.in/products"
+    />
+<section id="products" className="fc-section">
+    
       <div className="fc-container">
 
         {/* HEADER */}
@@ -414,7 +487,10 @@ const FeaturedCollection = () => {
         <div className="fc-pagination">
           <button
             disabled={currentPage === 1}
-            onClick={() => setCurrentPage((p) => p - 1)}
+           onClick={() => {
+  setCurrentPage((p) => p - 1);
+  scrollToProducts();
+}}
           >
             ←
           </button>
@@ -423,7 +499,10 @@ const FeaturedCollection = () => {
             <button
               key={i}
               className={currentPage === i + 1 ? "active" : ""}
-              onClick={() => setCurrentPage(i + 1)}
+              onClick={() => {
+  setCurrentPage(i + 1);
+  scrollToProducts();
+}}
             >
               {i + 1}
             </button>
@@ -431,7 +510,10 @@ const FeaturedCollection = () => {
 
           <button
             disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((p) => p + 1)}
+            onClick={() => {
+  setCurrentPage((p) => p + 1);
+  scrollToProducts();
+}}
           >
             →
           </button>
@@ -439,7 +521,8 @@ const FeaturedCollection = () => {
 
       </div>
     </section>
-  );
+  </>
+);
 };
 
 export default FeaturedCollection;

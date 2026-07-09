@@ -1,7 +1,15 @@
 import React from "react";
+import SEO from "../components/SEO";
 
 const AboutSection = () => {
-  return (
+return (
+  <>
+    <SEO
+      title="About Us | Sassy & Classyyy"
+      description="Learn about Sassy & Classyyy and our passion for creating premium anti tarnish jewellery for everyday elegance."
+      url="https://www.sassyandclassy.in/about"
+    />
+
     <section id="about" className="about-section">
       <div className="about-inner">
 
@@ -20,7 +28,6 @@ const AboutSection = () => {
           crafted for modern women who wear their confidence.
         </p>
 
-        {/* Founder Note */}
         <div className="about-founder">
           <p className="founder-quote">
             “Jewelry should not just complete your look — it should express who you are.”
@@ -34,7 +41,8 @@ const AboutSection = () => {
 
       </div>
     </section>
-  );
+  </>
+);
 };
 
 export default AboutSection;

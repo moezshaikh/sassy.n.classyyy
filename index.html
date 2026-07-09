@@ -1,38 +1,257 @@
 <!doctype html>
+<!--
+  ============================================================================
+  SASSY & CLASSY — index.html
+  Anti-tarnish, waterproof jewellery e-commerce (React + Vite, SPA, no backend)
+  ============================================================================
+
+  ⚠️ REPLACE-BEFORE-LAUNCH PLACEHOLDERS in this file:
+     - https://www.sassyandclassy.in/   → your real production domain
+     - /og-image.jpg                    → real 1200x630 social preview image
+     - +91-XXXXXXXXXX                   → real WhatsApp/business number
+     - instagram.com/sassyandclassy     → real social handles
+     - /logo.png                        → real logo file (min 112x112, square)
+
+  See the chat response for a full explanation of every section below,
+  what's still needed outside this file, and what to hold off on until
+  your custom domain is connected.
+-->
 <html lang="en">
   <head>
+    <!--
+      Charset MUST be the very first thing in <head> — browsers only
+      scan the first ~1024 bytes to detect encoding before parsing further.
+    -->
     <meta charset="UTF-8" />
 
-    <!-- Viewport -->
+    <!--
+      Standard responsive viewport. Deliberately NOT adding
+      maximum-scale=1 or user-scalable=no — that's an accessibility
+      anti-pattern (blocks pinch-zoom for low-vision users) and Lighthouse
+      penalizes it directly.
+    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Title (VERY IMPORTANT) -->
-    <title>Anti Tarnish Jewellery | Daily Wear Luxury Jewellery</title>
+    <!-- ==================================================================
+         PRIMARY SEO TAGS
+         ================================================================== -->
 
-    <!-- Meta Description -->
+    <!--
+      Title: Brand first (for branded search + Knowledge Panel eligibility),
+      then the core keyword phrase. Kept under 60 chars so it doesn't
+      truncate in SERPs.
+    -->
+    <title>Sassy &amp; Classy | Anti-Tarnish Jewellery for Daily Wear</title>
+
+    <!--
+      Description: ~150-155 chars (safe against SERP truncation),
+      leads with the product USPs (waterproof/anti-tarnish/skin-friendly),
+      names the audience, and ends with a soft CTA referencing your actual
+      ordering channel (WhatsApp) — this doubles as an honest expectation-setter.
+    -->
     <meta
       name="description"
-      content="Shop anti-tarnish, skin-friendly jewellery for daily wear. Affordable luxury jewellery designed for modern women."
+      content="Waterproof, anti-tarnish jewellery that's skin-friendly and made to last. Affordable luxury pieces for the modern Indian woman — order easily on WhatsApp."
     />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      No meta keywords tag — deliberately omitted. Google has ignored it
+      for ranking purposes since 2009; including it adds nothing and can
+      read as an outdated/spammy signal to anyone who views source.
+    -->
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!--
+      Canonical URL.
+      IMPORTANT CAVEAT FOR YOUR STACK: this is a static fallback only.
+      Because this is a client-rendered React Router SPA with a single
+      index.html, EVERY route currently serves this same canonical tag.
+      That's fine for now (single-page-ish site), but once you have real
+      product/category routes, you need per-route canonicals managed in
+      React (react-helmet-async) — see "Outside index.html" in chat.
+    -->
+    <link rel="canonical" href="https://www.sassyandclassy.in/" />
 
-    <!-- Open Graph (for WhatsApp, Instagram sharing) -->
-    <meta property="og:title" content="Anti Tarnish Jewellery | Daily Wear Luxury" />
-    <meta property="og:description" content="Affordable luxury jewellery that doesn’t fade. Shop now." />
-    <meta property="og:image" content="/preview.jpg" />
+    <!--
+      Robots directive.
+      max-image-preview:large is what makes Google Discover / image-rich
+      search results show your product photos at full size instead of
+      a tiny cropped thumbnail — high-leverage single line.
+
+      ⚠️ IMPORTANT: While this site is still live only on a *.vercel.app
+      preview URL (before your custom domain is attached), swap this to:
+        <meta name="robots" content="noindex, nofollow" />
+      Otherwise Google may index your temporary Vercel URL, and you'll
+      end up competing with your own real domain later. Switch back to
+      the block below once the custom domain is live.
+    -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- ==================================================================
+         OPEN GRAPH — WhatsApp / Instagram / Facebook / LinkedIn previews
+         This is arguably your MOST important block: your checkout flow
+         runs through WhatsApp shares, so a broken preview costs you sales.
+         ================================================================== -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sassy & Classy" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Sassy & Classy | Anti-Tarnish Jewellery for Daily Wear" />
+    <meta
+      property="og:description"
+      content="Affordable luxury jewellery that doesn't fade, tarnish, or irritate skin — made for everyday wear. Shop now, order on WhatsApp."
+    />
+    <!--
+      MUST be an absolute URL — WhatsApp/Instagram crawlers frequently
+      fail to resolve relative paths like "/preview.jpg". Recommended
+      size: 1200x630 (1.91:1), under 5MB, JPG or PNG.
+    -->
+    <meta property="og:image" content="https://www.sassyandclassy.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sassy & Classy anti-tarnish jewellery collection" />
+    <meta property="og:url" content="https://www.sassyandclassy.in/" />
 
-    <!-- Theme Color (mobile browsers) -->
-    <meta name="theme-color" content="#ffffff" />
+    <!-- ==================================================================
+         TWITTER / X CARD
+         X does not reliably fall back to Open Graph — it needs its own tags.
+         ================================================================== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sassy & Classy | Anti-Tarnish Jewellery for Daily Wear" />
+    <meta
+      name="twitter:description"
+      content="Affordable luxury jewellery that doesn't fade, tarnish, or irritate skin. Shop now, order on WhatsApp."
+    />
+    <meta name="twitter:image" content="https://www.sassyandclassy.in/og-image.jpg" />
+    <!-- Add if/when you have a brand X handle: <meta name="twitter:site" content="@sassyandclassy" /> -->
+
+    <!-- ==================================================================
+         ICONS / FAVICON SET
+         SVG alone isn't enough — several browsers/contexts still need
+         PNG/ICO fallbacks. See "Assets needed" list in chat for exact specs.
+         ================================================================== -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Web app manifest — enables "Add to Home Screen" with correct icon/name -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- ==================================================================
+         THEME / MOBILE CHROME
+         ================================================================== -->
+    <!--
+      Matches your cream/gold brand background so the mobile browser's
+      address bar blends with the site instead of showing default white/gray.
+      Single value since the site is light-theme only — declaring
+      color-scheme prevents the OS from force-darkening form controls/scrollbars.
+    -->
+    <meta name="theme-color" content="#FBF3E7" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Prevents iOS from auto-linkifying numeric strings (prices, SKUs) as phone numbers -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- iOS "Add to Home Screen" polish -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Sassy & Classy" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- ==================================================================
+         PERFORMANCE HINTS
+         ================================================================== -->
+    <!--
+      preconnect to Google Fonts origins BEFORE the stylesheet link.
+      Without this, the browser discovers fonts.gstatic.com only after
+      parsing the CSS response — adding a full extra DNS+TLS round trip
+      to your font loading, which delays text render / LCP.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!--
+      Combined into ONE request. If your headings use Cormorant Garamond
+      alongside Inter for body text, keep both families here so it's a
+      single round trip instead of two separate stylesheet fetches.
+      Remove whichever family/weights you don't actually use.
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Optional but recommended: dns-prefetch for wa.me since WhatsApp
+      ordering is core to your checkout flow — shaves a small amount of
+      latency off the "Order on WhatsApp" click.
+    -->
+    <link rel="dns-prefetch" href="https://wa.me" />
+
+    <!-- ==================================================================
+         STRUCTURED DATA (JSON-LD)
+         Tells Google directly what your brand/site is, rather than
+         making it infer from page content. Improves brand search
+         appearance and Knowledge Panel eligibility.
+
+         Product-level schema (Product + Offer + AggregateRating) should
+         be added per product page once your catalog is final — see
+         "Outside index.html" in chat, not here.
+         ================================================================== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Sassy & Classy",
+          "url": "https://www.sassyandclassy.in/",
+          "logo": "https://www.sassyandclassy.in/logo.png",
+          "description": "Premium anti-tarnish, waterproof, skin-friendly jewellery for the modern Indian woman.",
+          "sameAs": [
+            "https://www.instagram.com/sassyandclassy",
+            "https://www.facebook.com/sassyandclassy"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "telephone": "+91-XXXXXXXXXX",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "name": "Sassy & Classy",
+          "url": "https://www.sassyandclassy.in/"
+        }
+      ]
+    }
+    </script>
   </head>
 
   <body>
     <div id="root"></div>
+
+    <!--
+      Fallback content for the rare case JS fails/is disabled, and a
+      minimal courtesy for any crawler that doesn't execute JS. Not a
+      ranking factor by itself, but cheap insurance and a nicer failure
+      mode than a blank page.
+    -->
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        <h1>Sassy &amp; Classy — Anti-Tarnish Jewellery</h1>
+        <p>
+          Please enable JavaScript to browse our collection, or message us
+          directly on WhatsApp to shop.
+        </p>
+      </div>
+    </noscript>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

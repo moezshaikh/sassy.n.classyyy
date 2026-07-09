@@ -1,16 +1,15 @@
 import "../style/navbar.css";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" }, // ✅ page route
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/footer" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
-  const [active, setActive]       = useState("Home");
   const [scrolled, setScrolled]   = useState(false);
   const [menuOpen, setMenuOpen]   = useState(false);
 
@@ -33,24 +32,25 @@ export default function Navbar() {
       <nav className="navbar__inner">
 
         {/* ── Logo ── */}
-        <a href="#home" className="navbar__logo" onClick={() => setActive("Home")}>
+        <NavLink to="/" className="navbar__logo">
           <span className="navbar__logo-text">
             Sassy <span className="navbar__logo-amp">&amp;</span> Classyyy
           </span>
-        </a>
+       </NavLink>
 
         {/* ── Desktop links ── */}
         <ul className="navbar__links" role="list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
-              <a
-                href={href}
-                className={`navbar__link${active === label ? " navbar__link--active" : ""}`}
-                onClick={() => setActive(label)}
-              >
-                {label}
-                <span className="navbar__link-underline" aria-hidden="true" />
-              </a>
+            <NavLink
+  to={href}
+  className={({ isActive }) =>
+    `navbar__link${isActive ? " navbar__link--active" : ""}`
+  }
+>
+  {label}
+  <span className="navbar__link-underline" aria-hidden="true" />
+</NavLink>
             </li>
           ))}
         </ul>
@@ -77,13 +77,15 @@ export default function Navbar() {
         <ul className="navbar__drawer-links" role="list">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
-              <a
-                href={href}
-                className={`navbar__drawer-link${active === label ? " navbar__drawer-link--active" : ""}`}
-                onClick={() => { setActive(label); setMenuOpen(false); }}
-              >
-                {label}
-              </a>
+              <NavLink
+  to={href}
+  className={({ isActive }) =>
+    `navbar__drawer-link${isActive ? " navbar__drawer-link--active" : ""}`
+  }
+  onClick={() => setMenuOpen(false)}
+>
+  {label}
+</NavLink>
             </li>
           ))}
         </ul>

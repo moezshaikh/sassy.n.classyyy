@@ -1,0 +1,12 @@
+# ============================================================================
+# Sassy & Classyyy — robots.txt (Development)
+# Environment: Vercel Preview
+#
+# Purpose:
+# Prevent search engines from indexing the temporary preview deployment.
+# Replace this file with the production version once the custom domain
+# is connected and the site is ready for launch.
+# ============================================================================
+
+User-agent: *
+Disallow: /
